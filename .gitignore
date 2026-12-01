@@ -1,0 +1,75 @@
+# ============================================================
+# InvestIQ — Comprehensive .gitignore
+# Prevents leaking API keys, secrets, virtual environments, and build artifacts
+# ============================================================
+
+# Environment Variables & Secret API Keys (CRITICAL)
+.env
+.env.*
+!.env.example
+*.env
+*.env.*
+frontend/.env.local
+frontend/.env.*.local
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+backend/.venv/
+backend/venv/
+
+# Node & Next.js Builds
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+build/
+dist/
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local Relational & Cache Databases
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite3-journal
+backend/investiq.db
+postgres_data/
+redis_data/
+
+# Machine Learning Large Binary Models & Tensors
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.h5
+*.keras
+*.pkl
+ml/models/*.pkl
+ml/models/*.keras
+ml/models/*.pt
+ml/models/*.h5
+
+# OS & IDE Files
+.DS_Store
+**/.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

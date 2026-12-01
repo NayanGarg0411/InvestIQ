@@ -1,0 +1,124 @@
+"use client";
+
+import { useState } from "react";
+import { mockNews, mockEvents } from "@/data/mockNews";
+import NewsCard from "@/components/news/NewsCard";
+import EventCard from "@/components/news/EventCard";
+import { Info } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+type Tab = "news" | "events";
+
+export default function NewsPage() {
+  const [activeTab, setActiveTab] = useState<Tab>("news");
+  const [newsFilter, setNewsFilter] = useState<string>("All");
+  const [eventFilter, setEventFilter] = useState<string>("All");
+
+  const filteredNews = mockNews.filter(n => newsFilter === "All" || n.sentiment === newsFilter);
+  const filteredEvents = mockEvents.filter(e => eventFilter === "All" || e.category === eventFilter);
+
+  const eventCategories = ["All", "Geopolitical", "Economic", "Earnings", "Regulatory", "Policy"];
+  const newsSentiments = ["All", "Positive", "Neutral", "Negative"];
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-3">
+            Market Intelligence
+            <span className="px-2.5 py-0.5 text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-full border border-emerald-500/20">
+              ● LIVE FEED
+            </span>
+          </h1>
+          <p className="text-slate-500 dark:text-slate-400 mt-2">AI-curated news and events with sentiment analysis.</p>
+        </div>
+      </div>
+
+      <div className="flex border-b border-slate-200 dark:border-slate-800 mb-6">
+        <button
+          onClick={() => setActiveTab("news")}
+          className={cn(
+            "px-6 py-3 font-medium text-sm transition-colors border-b-2",
+            activeTab === "news" 
+              ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" 
+              : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+          )}
+        >
+          News feed
+        </button>
+        <button
+          onClick={() => setActiveTab("events")}
+          className={cn(
+            "px-6 py-3 font-medium text-sm transition-colors border-b-2",
+            activeTab === "events" 
+              ? "border-emerald-500 text-emerald-600 dark:text-emerald-400" 
+              : "border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300"
+          )}
+        >
+          Market Events
+        </button>
+      </div>
+
+      {activeTab === "news" && (
+        <div>
+          <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+            {newsSentiments.map(sentiment => (
+              <button
+                key={sentiment}
+                onClick={() => setNewsFilter(sentiment)}
+                className={cn(
+                  "px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
+                  newsFilter === sentiment
+                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                )}
+              >
+                {sentiment}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredNews.map(article => (
+              <NewsCard key={article.id} article={article} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {activeTab === "events" && (
+        <div>
+          <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+            {eventCategories.map(category => (
+              <button
+                key={category}
+                onClick={() => setEventFilter(category)}
+                className={cn(
+                  "px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-colors",
+                  eventFilter === category
+                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                )}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+
+          <div className="space-y-4">
+            {filteredEvents.map(event => (
+              <EventCard key={event.id} event={event} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="mt-12 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg flex gap-3 text-slate-500 dark:text-slate-400 text-sm">
+        <Info className="w-5 h-5 shrink-0" />
+        <p>
+          <strong>Disclaimer:</strong> News sentiment and event impact scores are generated by AI models and should not be solely relied upon for trading decisions. Always conduct independent verification.
+        </p>
+      </div>
+    </div>
+  );
+}
